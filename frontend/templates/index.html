@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}SmartShop – Trouvez un produit avec une image{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-5">
+        <h1 class="hero-title">Trouvez ce que vous cherchez, simplement avec une image.</h1>
+        <p class="hero-lead">Importez une photo ou prenez-en une : l'intelligence artificielle analyse son contenu visuel et retrouve, dans notre catalogue de {{ data.total_products }} produits, les articles qui lui ressemblent le plus.</p>
+        <ul class="hero-points">
+          <li><i class="bi bi-check2-circle"></i>Aucun mot-clé nécessaire</li>
+          <li><i class="bi bi-check2-circle"></i>Résultats classés du plus au moins similaire</li>
+          <li><i class="bi bi-check2-circle"></i>Texte et image combinables</li>
+        </ul>
+      </div>
+      <div class="col-lg-7">{% include "_searchbox.html" %}</div>
+    </div>
+  </div>
+</section>
+
+{% include "_results.html" %}
+
+<section class="section" aria-labelledby="cat-title">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="cat-title">Parcourir par catégorie</h2>
+      <a href="{{ url_for('pages.catalogue') }}" class="link-more">Tout le catalogue <i class="bi bi-arrow-right"></i></a>
+    </div>
+    <div class="row g-3 row-cols-2 row-cols-md-3 row-cols-xl-5">
+      {% for c in data.categories %}
+      <div class="col">
+        <a class="cat-card" href="{{ url_for('pages.catalogue', category=c.slug) }}">
+          <span class="cat-img">{% if c.image_url %}<img src="{{ c.image_url }}" alt="" loading="lazy">{% endif %}</span>
+          <span class="cat-name">{{ c.name }}</span>
+          <span class="cat-count">{{ c.count }} produits</span>
+        </a>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt" aria-labelledby="sugg-title">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="sugg-title">Produits suggérés</h2>
+      <button id="shuffle-btn" class="btn btn-outline-primary btn-sm" type="button"><i class="bi bi-shuffle me-1"></i>Autres suggestions</button>
+    </div>
+    <div id="suggested-grid" class="row g-3 row-cols-2 row-cols-md-3 row-cols-xl-4" aria-live="polite"></div>
+    <div id="suggested-error" class="alert alert-warning d-none mt-3">Impossible de charger les suggestions pour le moment.</div>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/search.js') }}"></script>
+<script src="{{ url_for('static', filename='js/home.js') }}"></script>
+{% endblock %}

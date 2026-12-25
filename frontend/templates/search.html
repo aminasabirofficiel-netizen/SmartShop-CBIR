@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Recherche par image – SmartShop{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div class="container">
+    <h1>Recherche par image</h1>
+    <p class="mb-0 text-muted">Importez une image : les produits les plus proches visuellement sont classés par similarité cosinus.</p>
+  </div>
+</section>
+<section class="section pt-4 pb-3">
+  <div class="container"><div class="row"><div class="col-lg-8 col-xl-7">{% include "_searchbox.html" %}</div></div></div>
+</section>
+{% if source %}<div id="source-product" data-id="{{ source.id }}" data-name="{{ source.name }}" data-image="{{ source.image_url }}" hidden></div>{% endif %}
+{% include "_results.html" %}
+<div class="pb-5"></div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/search.js') }}"></script>{% endblock %}

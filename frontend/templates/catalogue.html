@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}Catalogue – SmartShop{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div class="container">
+    <h1>Catalogue</h1>
+    <p class="mb-0 text-muted">Parcourez les {{ data.total_products }} produits de SmartShop, filtrez-les et triez-les.</p>
+  </div>
+</section>
+<section class="section pt-4">
+  <div class="container">
+    <script id="categories-data" type="application/json">{{ data | tojson }}</script>
+    <div class="row g-4">
+      <aside class="col-lg-3">
+        <button class="btn btn-outline-primary w-100 d-lg-none mb-3" type="button" data-bs-toggle="collapse" data-bs-target="#filters" aria-expanded="false" aria-controls="filters">
+          <i class="bi bi-sliders me-1"></i>Filtres
+        </button>
+        <form id="filters" class="filters collapse d-lg-block" autocomplete="off">
+          <div class="mb-3">
+            <label for="f-q" class="form-label">Recherche</label>
+            <input id="f-q" type="search" class="form-control" maxlength="100" placeholder="Nom, marque, mot-clé…">
+          </div>
+          <div class="mb-3">
+            <label for="f-category" class="form-label">Catégorie</label>
+            <select id="f-category" class="form-select"><option value="">Toutes les catégories</option></select>
+          </div>
+          <div class="mb-3">
+            <label for="f-subcategory" class="form-label">Sous-catégorie</label>
+            <select id="f-subcategory" class="form-select"><option value="">Toutes les sous-catégories</option></select>
+          </div>
+          <div class="mb-3">
+            <label for="f-brand" class="form-label">Marque</label>
+            <input id="f-brand" type="text" class="form-control" list="brand-list" maxlength="100" placeholder="Ex. Samsung">
+            <datalist id="brand-list"></datalist>
+          </div>
+          <div class="mb-3">
+            <span class="form-label d-block">Prix (MAD)</span>
+            <div class="row g-2">
+              <div class="col"><input id="f-min" type="number" min="0" step="1" class="form-control" placeholder="Min" aria-label="Prix minimum"></div>
+              <div class="col"><input id="f-max" type="number" min="0" step="1" class="form-control" placeholder="Max" aria-label="Prix maximum"></div>
+            </div>
+            <div class="form-text">Entre {{ "{:,.0f}".format(data.price_range.min).replace(",", " ") }} et {{ "{:,.0f}".format(data.price_range.max).replace(",", " ") }} MAD</div>
+          </div>
+          <button id="f-reset" type="button" class="btn btn-outline-secondary w-100"><i class="bi bi-x-circle me-1"></i>Réinitialiser les filtres</button>
+        </form>
+      </aside>
+      <div class="col-lg-9">
+        <div class="toolbar">
+          <p id="result-count" class="mb-0 fw-semibold" aria-live="polite">Chargement…</p>
+          <div class="d-flex align-items-center gap-2">
+            <label for="f-sort" class="form-label mb-0 text-muted small">Trier par</label>
+            <select id="f-sort" class="form-select form-select-sm w-auto">
+              <option value="relevance">Pertinence</option>
+              <option value="price_asc">Prix croissant</option>
+              <option value="price_desc">Prix décroissant</option>
+              <option value="name_asc">Nom (A → Z)</option>
+              <option value="name_desc">Nom (Z → A)</option>
+            </select>
+          </div>
+        </div>
+        <div id="grid" class="row g-3 row-cols-2 row-cols-md-3" aria-live="polite"></div>
+        <div id="empty" class="empty-state d-none">
+          <i class="bi bi-search"></i>
+          <h2 class="h5">Aucun produit ne correspond à ces critères</h2>
+          <p class="text-muted mb-3">Modifiez ou supprimez un filtre pour élargir la recherche.</p>
+          <button id="empty-reset" class="btn btn-primary" type="button">Réinitialiser les filtres</button>
+        </div>
+        <div id="grid-error" class="alert alert-danger d-none" role="alert"></div>
+        <nav id="pager" class="mt-4" aria-label="Pagination du catalogue"></nav>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/catalogue.js') }}"></script>{% endblock %}

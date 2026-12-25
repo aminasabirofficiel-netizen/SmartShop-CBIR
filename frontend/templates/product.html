@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}{{ product.name|truncate(60) }} – SmartShop{% endblock %}
+{% block content %}
+<section class="section pt-4">
+  <div class="container">
+    <nav aria-label="Fil d'Ariane" class="mb-4">
+      <ol class="breadcrumb mb-0">
+        <li class="breadcrumb-item"><a href="{{ url_for('pages.index') }}">Accueil</a></li>
+        <li class="breadcrumb-item"><a href="{{ url_for('pages.catalogue') }}">Catalogue</a></li>
+        <li class="breadcrumb-item"><a href="{{ url_for('pages.catalogue', category=product.category_slug) }}">{{ product.category }}</a></li>
+        <li class="breadcrumb-item active" aria-current="page">{{ product.id }}</li>
+      </ol>
+    </nav>
+    <div class="row g-5">
+      <div class="col-lg-6">
+        <div class="product-photo"><img src="{{ product.image_url }}" alt="{{ product.name }}"></div>
+      </div>
+      <div class="col-lg-6">
+        <h1 class="product-title">{{ product.name }}</h1>
+        <p class="product-price" id="price" data-price="{{ product.price }}" data-currency="{{ product.currency }}"></p>
+        {% if product.price_is_synthetic %}<p class="text-muted small mt-n2">Prix de démonstration (fictif) : le dataset ne contient aucun prix réel.</p>{% endif %}
+        <dl class="info-list">
+          <div><dt>Marque</dt><dd>{{ product.brand or "Non renseignée" }}</dd></div>
+          <div><dt>Catégorie</dt><dd><a href="{{ url_for('pages.catalogue', category=product.category_slug) }}">{{ product.category }}</a></dd></div>
+          <div><dt>Sous-catégorie</dt><dd><a href="{{ url_for('pages.catalogue', category=product.category_slug, subcategory=product.subcategory_slug) }}">{{ product.subcategory }}</a></dd></div>
+          <div><dt>Référence</dt><dd>{{ product.id }}</dd></div>
+        </dl>
+        <h2 class="h6 mt-4">Description</h2>
+        <p class="product-desc">{{ product.description }}</p>
+        <div class="d-flex flex-wrap gap-2 mt-4">
+          <a class="btn btn-primary btn-lg" href="{{ url_for('pages.image_search', product=product.id) }}"><i class="bi bi-camera me-2"></i>Rechercher des produits similaires</a>
+          <a class="btn btn-outline-secondary btn-lg" href="{{ url_for('pages.catalogue') }}">Retour au catalogue</a>
+        </div>
+        <p class="text-muted small mt-3">La recherche utilise l'image de ce produit avec le moteur CBIR (MobileNetV2 + similarité cosinus).</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-head"><h2>Dans la même catégorie</h2></div>
+    <div id="related-grid" class="row g-3 row-cols-2 row-cols-md-3 row-cols-xl-4" data-product="{{ product.id }}"></div>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/product.js') }}"></script>{% endblock %}

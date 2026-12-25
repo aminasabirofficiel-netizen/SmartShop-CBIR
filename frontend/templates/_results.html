@@ -1,0 +1,33 @@
+{# Conteneur des résultats de la recherche visuelle (rempli par search.js, sans rechargement de page). #}
+<section id="results-section" class="results-section d-none" aria-live="polite" aria-labelledby="results-title">
+  <div class="container">
+    <div id="results-loading" class="results-loading d-none">
+      <div class="d-flex align-items-center gap-3 mb-4">
+        <div class="spinner-border text-primary" role="status"></div>
+        <div><strong>Analyse de votre image…</strong>
+          <div class="text-muted small" id="loading-sub">Extraction des caractéristiques visuelles puis comparaison avec le catalogue.</div></div>
+      </div>
+      <div class="row g-3 row-cols-2 row-cols-md-3 row-cols-xl-5">
+        {% for _ in range(5) %}<div class="col"><div class="skeleton-card"></div></div>{% endfor %}
+      </div>
+    </div>
+    <div id="results-content" class="d-none">
+      <div class="results-head">
+        <img id="query-img" class="query-img" alt="Image requête">
+        <div class="flex-grow-1">
+          <h2 id="results-title" class="h3 mb-1">Résultats</h2>
+          <p id="results-summary" class="mb-1"></p>
+          <p id="results-meta" class="text-muted small mb-0"></p>
+        </div>
+        <button id="new-search-btn" type="button" class="btn btn-outline-primary"><i class="bi bi-arrow-counterclockwise me-1"></i>Nouvelle recherche</button>
+      </div>
+      <div class="score-note" role="note">
+        <i class="bi bi-info-circle-fill"></i>
+        <p class="mb-0"><strong>Comment lire le score ?</strong> Le score est une <em>similarité cosinus</em> entre les caractéristiques visuelles de votre image et celles du produit
+          (1 = vecteurs identiques). Ce n'est <strong>pas</strong> une probabilité ni un pourcentage de confiance : il sert uniquement à classer les produits du plus au moins proche.</p>
+      </div>
+      <div id="results-empty" class="empty-state d-none"></div>
+      <div id="results-grid" class="row g-3 row-cols-2 row-cols-md-3 row-cols-xl-5"></div>
+    </div>
+  </div>
+</section>

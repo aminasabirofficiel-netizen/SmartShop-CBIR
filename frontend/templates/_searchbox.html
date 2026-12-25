@@ -1,0 +1,43 @@
+{# Zone de recherche intelligente : texte facultatif + image (parcourir, glisser-déposer, caméra). #}
+<form id="search-form" class="search-card" novalidate>
+  <label class="visually-hidden" for="q-input">Recherche textuelle (facultative)</label>
+  <div class="input-group input-group-lg search-text">
+    <span class="input-group-text"><i class="bi bi-search"></i></span>
+    <input id="q-input" name="q" type="search" class="form-control" maxlength="100" autocomplete="off"
+           placeholder="Nom, marque, catégorie ou mot-clé (facultatif)">
+    <button id="camera-btn" type="button" class="btn btn-outline-secondary" title="Prendre ou importer une photo" aria-label="Prendre ou importer une photo">
+      <i class="bi bi-camera-fill"></i>
+    </button>
+  </div>
+
+  <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Importer une image : cliquez ou déposez un fichier">
+    <span class="vf vf-tl"></span><span class="vf vf-tr"></span><span class="vf vf-bl"></span><span class="vf vf-br"></span>
+    <div id="dz-empty" class="dz-empty">
+      <i class="bi bi-image dz-icon"></i>
+      <p class="dz-title">Glissez une image ici ou <span class="dz-link">parcourez vos fichiers</span></p>
+      <p class="dz-hint">JPEG, PNG ou WEBP · 10 Mo maximum</p>
+    </div>
+    <div id="dz-preview" class="dz-preview d-none">
+      <img id="preview-img" alt="Aperçu de l'image sélectionnée">
+      <div class="dz-preview-meta">
+        <p id="preview-name" class="dz-file mb-2"></p>
+        <div class="d-flex flex-wrap gap-2">
+          <button type="button" id="replace-btn" class="btn btn-sm btn-outline-primary"><i class="bi bi-arrow-repeat me-1"></i>Remplacer</button>
+          <button type="button" id="remove-btn" class="btn btn-sm btn-outline-danger"><i class="bi bi-x-lg me-1"></i>Supprimer</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <input id="file-input" type="file" class="d-none" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp">
+  <input id="camera-input" type="file" class="d-none" accept="image/*" capture="environment">
+
+  <div id="search-error" class="alert alert-danger d-none mt-3 mb-0" role="alert"></div>
+
+  <div class="d-flex flex-wrap align-items-center gap-3 mt-3">
+    <button id="search-btn" type="submit" class="btn btn-primary btn-lg px-4" disabled>
+      <span class="btn-label"><i class="bi bi-stars me-2"></i>Rechercher</span>
+      <span class="btn-busy d-none"><span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>Analyse en cours…</span>
+    </button>
+    <p id="search-help" class="search-help mb-0">Ajoutez une image ou un texte pour lancer la recherche.</p>
+  </div>
+</form>

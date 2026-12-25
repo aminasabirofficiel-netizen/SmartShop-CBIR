@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block title %}À propos – SmartShop-CBIR{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div class="container">
+    <h1>Comment fonctionne SmartShop-CBIR ?</h1>
+    <p class="mb-0 text-muted">Une recherche par image qui compare le <em>contenu visuel</em> des produits, sans mot-clé.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-7">
+        <h2 class="h4 mb-3">De l'image au résultat en sept étapes</h2>
+        <ol class="step-list">
+          <li><div><h3>Importation de l'image</h3><p>Le navigateur envoie l'image à Flask. Le serveur vérifie l'extension, le format réel, la taille (10 Mo max) et l'intégrité du fichier.</p></div></li>
+          <li><div><h3>Prétraitement</h3><p>L'image est convertie en RGB, rendue carrée par des bandes blanches (sans déformation) puis redimensionnée en 224 × 224 pixels.</p></div></li>
+          <li><div><h3>Extraction avec MobileNetV2</h3><p>Un réseau convolutif pré-entraîné sur ImageNet analyse l'image. Sa couche de classification est retirée : on exploite uniquement sa représentation interne.</p></div></li>
+          <li><div><h3>Vecteur de dimension 1280</h3><p>Le réseau produit 1 280 nombres qui résument formes, textures et couleurs. Le vecteur est normalisé (norme L2 = 1).</p></div></li>
+          <li><div><h3>Comparaison avec le catalogue</h3><p>Les {{ data.total_products }} vecteurs des produits sont calculés une seule fois à l'avance et gardés en mémoire : seule l'image requête est analysée à chaque recherche.</p></div></li>
+          <li><div><h3>Similarité cosinus</h3><p>Pour des vecteurs normalisés, le cosinus est un simple produit scalaire : plus il est proche de 1, plus les directions des vecteurs (donc les apparences) sont proches.</p></div></li>
+          <li><div><h3>Classement et affichage</h3><p>Les produits sont triés par score décroissant ; les 10 premiers sont affichés avec leur rang et leur score.</p></div></li>
+        </ol>
+      </div>
+      <div class="col-lg-5">
+        <h2 class="h4 mb-3">Le jeu de données</h2>
+        <div class="row g-3">
+          <div class="col-6"><div class="fact"><b>{{ data.total_products }}</b><span>produits au catalogue</span></div></div>
+          <div class="col-6"><div class="fact"><b>50</b><span>images de test (hors catalogue)</span></div></div>
+          <div class="col-6"><div class="fact"><b>{{ data.categories|length }}</b><span>catégories : {{ data.categories|map(attribute='name')|join(', ') }}</span></div></div>
+          <div class="col-6"><div class="fact"><b>1 280</b><span>dimensions par vecteur (MobileNetV2 pré-entraîné)</span></div></div>
+        </div>
+        <p class="text-muted small mt-3 mb-0">Source : dataset Shopify/product-catalogue (Apache-2.0). Les prix sont <strong>fictifs</strong> (dataset sans prix), exprimés en MAD pour la démonstration.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
+    <h2 class="h4 mb-3">Architecture du système</h2>
+    <div class="diagram">
+      <svg viewBox="0 0 900 250" role="img" aria-labelledby="arch-t">
+        <title id="arch-t">Schéma : navigateur, API Flask, moteur CBIR avec MobileNetV2, base SQLite et images</title>
+        <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5b4bff"/></marker></defs>
+        <g font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#0b1437">
+          <rect x="10" y="85" width="160" height="80" rx="12" fill="#fff" stroke="#c9ccf5" stroke-width="2"/>
+          <text x="90" y="118" text-anchor="middle" font-weight="700">Navigateur</text><text x="90" y="140" text-anchor="middle" font-size="12" fill="#5b6485">HTML · Bootstrap · JS</text>
+          <rect x="250" y="85" width="170" height="80" rx="12" fill="#0b1437"/>
+          <text x="335" y="118" text-anchor="middle" font-weight="700" fill="#fff">API Flask</text><text x="335" y="140" text-anchor="middle" font-size="12" fill="#c9d0f0">validation · JSON</text>
+          <rect x="520" y="10" width="190" height="90" rx="12" fill="#eeedff" stroke="#5b4bff" stroke-width="2"/>
+          <text x="615" y="42" text-anchor="middle" font-weight="700">Moteur CBIR</text><text x="615" y="64" text-anchor="middle" font-size="12" fill="#5b6485">MobileNetV2 → vecteur 1280</text><text x="615" y="82" text-anchor="middle" font-size="12" fill="#5b6485">similarité cosinus</text>
+          <rect x="520" y="150" width="190" height="90" rx="12" fill="#fff" stroke="#c9ccf5" stroke-width="2"/>
+          <text x="615" y="182" text-anchor="middle" font-weight="700">SQLite</text><text x="615" y="204" text-anchor="middle" font-size="12" fill="#5b6485">produits · catégories</text><text x="615" y="222" text-anchor="middle" font-size="12" fill="#5b6485">500 vecteurs pré-calculés</text>
+          <rect x="770" y="85" width="120" height="80" rx="12" fill="#fff" stroke="#c9ccf5" stroke-width="2"/>
+          <text x="830" y="118" text-anchor="middle" font-weight="700">Images</text><text x="830" y="140" text-anchor="middle" font-size="12" fill="#5b6485">data/images</text>
+        </g>
+        <g stroke="#5b4bff" stroke-width="2" fill="none" marker-end="url(#ar)">
+          <path d="M170 115H248"/><path d="M420 105L518 65"/><path d="M420 145L518 185"/><path d="M710 195C750 195 770 175 800 167"/>
+        </g>
+        <g stroke="#5b4bff" stroke-width="2" fill="none" marker-end="url(#ar)" stroke-dasharray="5 4"><path d="M248 135H172"/></g>
+        <g font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#5b6485"><text x="209" y="108" text-anchor="middle">image</text><text x="209" y="152" text-anchor="middle">JSON</text></g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-6">
+        <h2 class="h4">Classification ou recherche d'images similaires ?</h2>
+        <p>Une <strong>classification</strong> répond à « de quel type d'objet s'agit-il ? » : le modèle choisit une étiquette parmi des classes fixées à l'avance.</p>
+        <p>Une <strong>recherche d'images similaires</strong> répond à « quels produits ressemblent à cette image ? » : aucune étiquette n'est prédite. Le modèle sert d'extracteur de caractéristiques et le catalogue est classé selon la proximité des vecteurs. C'est pourquoi un produit d'une autre catégorie mais d'apparence proche peut apparaître dans les résultats.</p>
+      </div>
+      <div class="col-lg-6">
+        <h2 class="h4">Que signifie le score ?</h2>
+        <p>Le score est une <strong>similarité cosinus</strong> entre deux vecteurs de caractéristiques. Ce n'est <strong>ni une probabilité, ni une mesure de confiance</strong> : un score de 0,80 ne veut pas dire « 80 % de chances d'être le bon produit ». Il sert uniquement à ordonner les produits les uns par rapport aux autres.</p>
+        {% if evaluation %}
+        <div class="alert alert-light border small mb-0">
+          <strong>Évaluation menée sur les {{ evaluation.n_queries }} images de test</strong> (pertinence approchée par la catégorie, pas un jugement humain) :
+          Precision@1 = {{ '%.2f'|format(evaluation.category_level['p@1']) }},
+          Precision@10 = {{ '%.2f'|format(evaluation.category_level['p@10']) }} au niveau catégorie ;
+          Precision@10 = {{ '%.2f'|format(evaluation.subcategory_level['p@10']) }} au niveau sous-catégorie (plafond atteignable : {{ '%.2f'|format(evaluation.subcategory_level['max_attainable_p@10']) }}).
+          Les images de test viennent du même dataset que le catalogue : des photos d'utilisateurs seront probablement moins bien classées.
+        </div>
+        {% endif %}
+      </div>
+    </div>
+    <div class="text-center mt-5"><a class="btn btn-primary btn-lg" href="{{ url_for('pages.image_search') }}"><i class="bi bi-camera me-2"></i>Essayer la recherche par image</a></div>
+  </div>
+</section>
+{% endblock %}

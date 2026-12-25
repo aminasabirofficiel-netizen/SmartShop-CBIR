@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}SmartShop – recherche de produits par image{% endblock %}</title>
+  <meta name="description" content="SmartShop-CBIR : retrouvez des produits visuellement similaires à partir d'une simple image.">
+  <link rel="icon" href="{{ url_for('static', filename='images/favicon.svg') }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ url_for('static', filename='vendor/bootstrap/bootstrap.min.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='vendor/bootstrap-icons/bootstrap-icons.min.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="{% block body_class %}{% endblock %}">
+  <a class="visually-hidden-focusable skip-link" href="#contenu">Aller au contenu</a>
+  <header class="site-header">
+    <nav class="navbar navbar-expand-lg container" aria-label="Navigation principale">
+      <a class="navbar-brand brand" href="{{ url_for('pages.index') }}">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="currentColor"/><path d="M9 13V9h4M19 9h4v4M23 19v4h-4M13 23H9v-4" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="16" r="3" fill="#fff"/></svg>
+        <span>SmartShop</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Ouvrir le menu">
+        <i class="bi bi-list fs-2"></i>
+      </button>
+      <div class="collapse navbar-collapse" id="nav">
+        {% set ep = request.endpoint %}
+        <ul class="navbar-nav ms-lg-auto gap-lg-1">
+          <li class="nav-item"><a class="nav-link {{ 'active' if ep == 'pages.index' }}" href="{{ url_for('pages.index') }}">Accueil</a></li>
+          <li class="nav-item"><a class="nav-link {{ 'active' if ep in ('pages.catalogue', 'pages.product') }}" href="{{ url_for('pages.catalogue') }}">Catalogue</a></li>
+          <li class="nav-item"><a class="nav-link {{ 'active' if ep == 'pages.image_search' }}" href="{{ url_for('pages.image_search') }}"><i class="bi bi-camera me-1"></i>Recherche par image</a></li>
+          <li class="nav-item"><a class="nav-link {{ 'active' if ep == 'pages.about' }}" href="{{ url_for('pages.about') }}">À propos</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main id="contenu">{% block content %}{% endblock %}</main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-6">
+          <div class="brand mb-2"><span>SmartShop-CBIR</span></div>
+          <p class="mb-0 footer-text">Prototype universitaire de recherche de produits par image (CBIR – <em>Content-Based Image Retrieval</em>).
+            Un réseau MobileNetV2 pré-entraîné transforme chaque image en vecteur ; la similarité cosinus classe les produits les plus proches.</p>
+        </div>
+        <div class="col-6 col-lg-3">
+          <h2 class="footer-title">Navigation</h2>
+          <ul class="list-unstyled mb-0">
+            <li><a href="{{ url_for('pages.catalogue') }}">Catalogue</a></li>
+            <li><a href="{{ url_for('pages.image_search') }}">Recherche par image</a></li>
+            <li><a href="{{ url_for('pages.about') }}">Comment ça marche</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-3">
+          <h2 class="footer-title">Contexte</h2>
+          <p class="mb-0 footer-text">ENSA – 4<sup>e</sup> année Génie Informatique<br>Module « Python pour les sciences de données »</p>
+        </div>
+      </div>
+      <p class="footer-note mb-0">Projet pédagogique non commercial. Prix fictifs de démonstration (MAD). Images : dataset Shopify/product-catalogue (Apache-2.0).</p>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='vendor/bootstrap/bootstrap.bundle.min.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

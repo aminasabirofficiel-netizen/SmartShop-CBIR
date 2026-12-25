@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Erreur {{ status }} – SmartShop{% endblock %}
+{% block content %}
+<section class="section"><div class="container text-center py-5">
+  <p class="error-code">{{ status }}</p>
+  <h1 class="h3">Une erreur est survenue</h1>
+  <p class="text-muted">{{ message }}</p>
+  <a class="btn btn-primary" href="{{ url_for('pages.index') }}">Retour à l'accueil</a>
+</div></section>
+{% endblock %}
