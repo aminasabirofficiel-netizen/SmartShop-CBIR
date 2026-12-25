@@ -1,0 +1,11 @@
+# SmartShop-CBIR - Phase 2 (moteur CBIR)
+# À installer APRÈS requirements.txt, dans le MÊME environnement virtuel (Python 3.11.9, Windows).
+#
+# tensorflow 2.21.0 publie un wheel cp311-win_amd64 (CPU) et exige : numpy>=1.26, keras>=3.12,
+# protobuf>=6.31.1, h5py<3.15, ml_dtypes>=0.5.1 (installés automatiquement par pip).
+# NumPy 2.5 exige Python >= 3.12 : sous Python 3.11, pip conserve donc NumPy 2.x ou 1.26+ déjà compatible.
+tensorflow==2.21.0
+keras>=3.12,<4
+numpy>=1.26,<3
+matplotlib>=3.8
+tqdm>=4.66

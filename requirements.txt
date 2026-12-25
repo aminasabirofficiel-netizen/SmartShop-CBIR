@@ -1,0 +1,5 @@
+# SmartShop-CBIR - Phase 1 (préparation des données)
+# Python 3.10, 3.11 ou 3.12 requis (3.11 recommandé pour la phase 2 / TensorFlow).
+datasets>=3.0.0,<5.0.0
+huggingface_hub>=0.24.0
+Pillow>=10.0.0

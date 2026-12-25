@@ -1,0 +1,6 @@
+# SmartShop-CBIR - Partie 3 (application web Flask)
+# À installer APRÈS requirements.txt et requirements-cbir.txt, dans le MÊME environnement virtuel.
+# Pillow (validation des images) et NumPy viennent des fichiers précédents ; les versions de la
+# partie Data Science ne sont pas modifiées.
+Flask>=3.0,<4        # développé et testé avec Flask 3.1
+pytest>=8.0          # tests automatiques
